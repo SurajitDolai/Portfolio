@@ -202,7 +202,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* Footer */}
-                <div className="border-t border-white/10 mt-10 py-0">
+                <div className="border-t border-white/10 mt-8">
                     <div className="flex flex-col items-center gap-2 text-gray-400">
 
                         <p className="flex items-center gap-2 text-sm md:text-base">
