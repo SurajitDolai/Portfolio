@@ -210,7 +210,7 @@ export default function ContactPage() {
                             2026 Surajit. All rights reserved.
                         </p>
 
-                        <p className="text-sm md:text-base">
+                        <p className="text-sm md:text-base py-1">
                             Designed & Developed by Surajit Dolai
                         </p>
                     </div>
