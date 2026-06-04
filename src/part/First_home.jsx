@@ -1,69 +1,7 @@
-import profile from '../../public/t1.png'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
-
+import { motion } from "framer-motion";
+import myimage from "../../public/myimage.png";
 
 export default function First_home() {
-    useGSAP(() => {
-        const t = gsap.timeline();
-        t.from('#left', {
-            x: -400,
-            duration: 1,
-            opacity: 0,
-            stagger: 0.1
-        }, ['leftright'])
-        t.from('#right', {
-            x: 400,
-            duration: 1,
-            opacity: 0,
-            stagger: 0.1
-        }, ['leftright'])
-        t.from('#img', {
-            x: 60,
-            duration: 0.5,
-            opacity: 0,
-        })
-        t.from('#btn', {
-            y: 30,
-            duration: 1,
-            opacity: 0,
-        })
-        gsap.fromTo(
-            "#hello",
-            { rotate: -15 },
-            {
-                rotate: 15,
-                duration: 0.4,
-                yoyo: true,
-                repeat: -1,
-                ease: "sine.inOut",
-                transformOrigin: "bottom right",
-            }
-        );
-        gsap.fromTo('#social1', { y: -600, opacity: 0 }, {
-            y: 0,
-            duration: 0.5,
-            opacity: 1,
-            stagger: 0.4
-        })
-
-        t.from("#social1",
-            {
-                x: -30,
-                //    y:-30,
-                duration: 0.7, // 700ms
-                ease: "power1.inOut",
-                repeat: -1, // infinite
-                yoyo: true, // zoom back out
-                stagger: 0.2,
-                transformOrigin: "left right ",
-            }
-        );
-
-    },[])
-
-
-
     const handleDownload = () => {
         const link = document.createElement('a');
         link.href = '/file/Resume.pdf';
@@ -73,70 +11,377 @@ export default function First_home() {
         document.body.removeChild(link);
     };
     return (
-        <div className=" h-screen md:w-full  bg-center " id='#'>
-            <div className=' md:h-screen md:w-full bg-[rgba(0,0,0,0.8)'>
-                {/* photo and heading */}
-                <div className='  md:mb-12 overflow-hidden' id=''>
-                    <div className=' mx-auto md:my-16 ' id='title'>
+        <section
+            id="home"
+            className="
+            relative
+            min-h-screen
+            bg-[#050816]
+            overflow-hidden
+            flex
+            items-center
+        "
+        >
+            {/* Background Glow */}
+            <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-cyan-500/20 blur-[150px] rounded-full" />
+            <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-violet-500/20 blur-[150px] rounded-full" />
 
-                        <div className='flex justify-center gap-2 mt-12 md:mt-0'>
-                            <div className='md:text-8xl text-end my-2  text-amber-50 font-bold  font-[Berlin Sans FB Demi] ' id='left'>Full Stack</div>
-                            <div className='md:text-8xl text-end my-2  text-gray-500 font-bold  font-[Berlin Sans FB Demi]' id='right'> &nbsp;Developer</div>
+            {/* Animated Line */}
+            <motion.div
+                animate={{ x: ["-100%", "100%"] }}
+                transition={{
+                    duration: 12,
+                    repeat: Infinity,
+                    ease: "linear",
+                }}
+                className="
+                absolute
+                top-1/2
+                h-[1px]
+                w-[400px]
+                bg-gradient-to-r
+                from-transparent
+                via-cyan-400
+                to-transparent
+            "
+            />
+
+            <div
+                className="
+                relative
+                z-10
+                w-[92%]
+                md:w-[85%]
+                mx-auto
+                grid
+                md:grid-cols-2
+                gap-20
+                items-center
+                py-20
+            "
+            >
+                {/* LEFT SIDE */}
+                <div>
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="
+                        inline-flex
+                        items-center
+                        gap-3
+                        px-5
+                        py-2
+                        rounded-full
+                        bg-cyan-500/10
+                        border
+                        border-cyan-400/20
+                        backdrop-blur-xl
+                        text-cyan-300
+                        text-sm
+                    "
+                    >
+                        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        MERN & Laravel Developer
+                    </motion.div>
+
+                    <motion.h1
+                        initial={{ opacity: 0, y: 40 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1 }}
+                        className="
+                        mt-8
+                        text-5xl
+                        md:text-8xl
+                        font-black
+                        text-white
+                        leading-none
+                    "
+                    >
+                        Crafting
+                        <br />
+
+                        <span
+                            className="
+                            text-transparent
+                            bg-clip-text
+                            bg-gradient-to-r
+                            from-cyan-400
+                            via-blue-500
+                            to-violet-500
+                        "
+                        >
+                            Digital Products
+                        </span>
+
+                        <br />
+                        That Matter
+                    </motion.h1>
+
+                    <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.4 }}
+                        className="
+                        mt-8
+                        text-gray-400
+                        text-lg
+                        leading-8
+                        max-w-xl
+                    "
+                    >
+                        Hi, I'm Surajit Dolai — a Full Stack Developer
+                        specializing in MERN Stack and Laravel.
+                        I create scalable web applications,
+                        modern user experiences, and efficient backend systems.
+                    </motion.p>
+
+                    {/* Buttons */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.7 }}
+                        className="flex flex-wrap gap-5 mt-10"
+                    >
+                        <a
+                            href="#project"
+                            className="
+                            px-8
+                            py-4
+                            rounded-2xl
+                            bg-gradient-to-r
+                            from-cyan-500
+                            to-blue-600
+                            text-white
+                            font-semibold
+                            shadow-lg
+                            shadow-cyan-500/30
+                            hover:scale-105
+                            transition
+                        "
+                        >
+                            View Projects
+                        </a>
+
+                        <button
+                            onClick={handleDownload}
+                            className="
+                            px-8
+                            py-4
+                            rounded-2xl
+                            border
+                            border-white/10
+                            bg-white/5
+                            backdrop-blur-xl
+                            text-white
+                            hover:bg-white/10
+                            transition
+                        "
+                        >
+                            Download Resume
+                        </button>
+                    </motion.div>
+
+                    {/* Stats */}
+                    <div className="flex gap-10 mt-14 flex-wrap">
+                        <div>
+                            <h3 className="text-4xl font-bold text-cyan-400">
+                                10+
+                            </h3>
+                            <p className="text-gray-500">
+                                Projects
+                            </p>
                         </div>
 
-                        <div className='flex flex-col justify-center items-center mt-5 gap-5'>
-                            <p className='md:text-5xl text-2xl my-2 bg-amber-900 bg-gradient-to-r from-white  to-gray-500 to-60%  bg-clip-text text-transparent  font-bold  z-30'>Hello <span className='text-yellow-400 px- inline-block' id='hello'>&#128075;</span></p>
-                            <p className='md:text-[40px] text-center my-2   bg-gradient-to-r from-white from-30%  to-gray-500 to-60%  bg-clip-text text-transparent  font-bold  z-30'>I'm Surajit Dolai</p>
+                        <div>
+                            <h3 className="text-4xl font-bold text-violet-400">
+                                3+
+                            </h3>
+                            <p className="text-gray-500">
+                                Internships
+                            </p>
                         </div>
 
-                        <div className='flex justify-center items-center gap-5 md:mt-30 my-10'>
-                            <div className='hidden' id='social1'></div>
-                            <div className='hidden' id='social1'></div>
-                            <a href='https://github.com/SurajitDolai' className=' h-8 w-8
-                            md:h-12 md:w-11 rounded-4xl bg-gray-600 shadow-lg  shadow-gray-400  flex justify-center items-center group
-                            hover:bg-gray-800 hover:w-auto hover:p-3 hover:gap-2 transition-all duration-600 ease-in-out cursor-pointer
-                            ' id='social1'>
-                                <i className="fa-brands fa-github text-white  text-[20px] md:text-3xl" ></i>
-                                <span className='hidden group-hover:block group-hover:text-gray-300'>GitHub</span>
-                            </a>
-
-                            <a href='https://www.linkedin.com/in/surajit-dolai-282271321/' className=' h-8 w-8
-                            md:h-12 md:w-11 rounded-4xl bg-blue-800 shadow-lg shadow-blue-600 sh  flex justify-center items-center group
-                              hover:bg-gray-800 hover:w-auto hover:p-3 hover:gap-2 transition-all duration-600 ease-in-out cursor-pointer
-                            ' id='social1'>
-                                <i className="fa-brands fa-linkedin-in text-white  text-[20px] md:text-3xl" ></i>
-                                <span className='hidden group-hover:block group-hover:text-gray-300'>LinkedIn</span>
-                            </a>
-                            <div className=' h-8 w-8
-                            md:h-12 md:w-11 rounded-4xl bg-pink-600 shadow-lg shadow-pink-400 flex justify-center items-center  group
-                            hover:bg-gray-800 hover:w-auto hover:p-3 hover:gap-2 transition-all duration-600 ease-in-out cursor-pointer
-                            ' id='social1'>
-                                <i className="fa-brands fa-instagram text-white  text-[20px] md:text-3xl" ></i>
-                                <span className='hidden group-hover:block group-hover:text-gray-300'>Instagram</span>
-                            </div>
-                            <div className=' h-8 w-8
-                            md:h-12 md:w-11 rounded-4xl bg-blue-600 shadow-lg shadow-blue-400 flex justify-center items-center group
-                             hover:bg-gray-800 hover:w-auto hover:p-3 hover:gap-2 transition-all duration-600 ease-in-out cursor-pointer
-                            ' id='social1'>
-                                <i className="fa-brands fa-facebook  text-white text-[20px] md:text-3xl p-0 m-0" ></i>
-                                <span className='hidden group-hover:block group-hover:text-gray-300'>Facebook</span>
-                            </div>
-                            <div className='hidden' id='social1'></div>
-                            <div className='hidden' id='social1'></div>
-                        </div>
-
-                        <div className='text-amber-300 md:none' id='btn'>
-                            {/* <button className='bg-gray-700 font-mono px-3 py-2 rounded-3xl mt-10 hover:bg-gray-500 hover:shadow-md hover:shadow-blue-300 text-[20px] transition-all duration-600 ease-in-out cursor-pointer md:block hidden'><a href="#contact">Contact me</a></button> */}
+                        <div>
+                            <h3 className="text-4xl font-bold text-pink-400">
+                                100%
+                            </h3>
+                            <p className="text-gray-500">
+                                Passion
+                            </p>
                         </div>
                     </div>
-                    <div className='overflow-hidden'>
-                        {/* <img src={profile} alt="" className='md:h-[350px] md:w-[400px] w-[200px] m-auto my-4 md:my-20 ' id='img' />
-                        <div className='text-amber-300 md:none'>
-                            <button onClick={handleDownload} id='btn' className='bg-gray-700 font-mono px-3 py-2 rounded-3xl md:mt-10 my-5 mx-auto hover:bg-gray-500 hover:shadow-md hover:shadow-amber-50 text-[20px] transition-all duration-600 ease-in-out cursor-pointer md:hidden block'>Resume Download</button>
-                        </div> */}
+
+                    {/* Social */}
+                    <div className="flex gap-5 mt-12">
+                        <a
+                            href="https://github.com/SurajitDolai"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="
+                            w-14 h-14
+                            rounded-2xl
+                            bg-white/5
+                            border border-white/10
+                            flex items-center justify-center
+                            hover:-translate-y-2
+                            transition
+                        "
+                        >
+                            <i className="fa-brands fa-github text-2xl text-white"></i>
+                        </a>
+
+                        <a
+                            href="https://www.linkedin.com"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="
+                            w-14 h-14
+                            rounded-2xl
+                            bg-white/5
+                            border border-white/10
+                            flex items-center justify-center
+                            hover:-translate-y-2
+                            transition
+                        "
+                        >
+                            <i className="fa-brands fa-linkedin text-2xl text-blue-400"></i>
+                        </a>
                     </div>
                 </div>
+
+                {/* RIGHT SIDE */}
+                <motion.div
+                    initial={{
+                        opacity: 0,
+                        rotate: -8,
+                        scale: 0.8,
+                    }}
+                    animate={{
+                        opacity: 1,
+                        rotate: 0,
+                        scale: 1,
+                    }}
+                    transition={{ duration: 1 }}
+                    className="flex justify-center"
+                >
+                    <div className="relative">
+
+                        {/* Floating Cards */}
+                        <motion.div
+                            animate={{ y: [0, -15, 0] }}
+                            transition={{
+                                duration: 3,
+                                repeat: Infinity,
+                            }}
+                            className="
+                            absolute
+                            top-10
+                            -left-10
+                            px-4 py-3
+                            rounded-xl
+                            bg-white/10
+                            backdrop-blur-xl
+                            border border-white/10
+                            text-white
+                            z-10
+                        "
+                        >
+                            ⚛ React.js
+                        </motion.div>
+
+                        <motion.div
+                            animate={{ y: [0, 15, 0] }}
+                            transition={{
+                                duration: 4,
+                                repeat: Infinity,
+                            }}
+                            className="
+                            absolute
+                            top-32
+                            -right-8
+                            px-4 py-3
+                            rounded-xl
+                            bg-white/10
+                            backdrop-blur-xl
+                            border border-white/10
+                            text-white
+                            z-10
+                        "
+                        >
+                            🚀 Laravel
+                        </motion.div>
+
+                        <motion.div
+                            animate={{ y: [0, -10, 0] }}
+                            transition={{
+                                duration: 2.5,
+                                repeat: Infinity,
+                            }}
+                            className="
+                            absolute
+                            bottom-24
+                            -left-8
+                            px-4 py-3
+                            rounded-xl
+                            bg-white/10
+                            backdrop-blur-xl
+                            border border-white/10
+                            text-white
+                            z-10
+                        "
+                        >
+                            🍃 MongoDB
+                        </motion.div>
+
+                        {/* Image Card */}
+                        <div
+                            className="
+                            relative
+                            w-[320px]
+                            h-[420px]
+                            md:w-[450px]
+                            md:h-[550px]
+                            rounded-[40px]
+                            overflow-hidden
+                            bg-white/5
+                            border border-white/10
+                            backdrop-blur-2xl
+                            p-4
+                        "
+                        >
+                            <img
+                                src={myimage}
+                                alt="Surajit"
+                                className="
+                                w-full
+                                h-full
+                                object-cover
+                                rounded-[30px]
+                            "
+                            />
+                        </div>
+                    </div>
+                </motion.div>
             </div>
-        </div>
-    )
+
+            {/* Scroll Indicator */}
+            <motion.div
+                animate={{ y: [0, 15, 0] }}
+                transition={{
+                    duration: 1.5,
+                    repeat: Infinity,
+                }}
+                className="
+                absolute
+                bottom-8
+                left-1/2
+                -translate-x-1/2
+            "
+            >
+                <div className="w-7 h-12 rounded-full border border-white/20 flex justify-center">
+                    <div className="w-1 h-3 bg-cyan-400 rounded-full mt-2"></div>
+                </div>
+            </motion.div>
+        </section>
+    );
 }

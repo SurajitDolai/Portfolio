@@ -1,14 +1,23 @@
 // import Orb from './animate/Orb'
+import { lazy, Suspense } from 'react'
 import './App.css'
-import Home from './Home'
+import Loader from './part/Loader'
+
+// import Home from './Home'
+
+const Home=lazy(()=>import('./Home'))
 
 function App() {
+
 
   return (
     <div>  
      
     <div className='absolute'>
-       <Home/>
+      <Suspense fallback={<Loader/>}>
+    <Home/>
+      </Suspense>
+   
     </div>
     </div>
   )

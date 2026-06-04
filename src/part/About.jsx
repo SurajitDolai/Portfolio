@@ -2,7 +2,7 @@ import myimage from '../../public/myimage.png';
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { motion } from "motion/react"
-import ShinyText from '../animate/ShinyText';
+// import ShinyText from '../animate/ShinyText';
 
 export default function About() {
     useGSAP(() => {
@@ -22,20 +22,6 @@ export default function About() {
         })
 
 
-        // gsap.from('#myimage', {
-        //     x: -600,
-        //     duration: 2,
-        //     delay: 1,
-        //     opacity: 0,
-        //     scrollTrigger: {    
-        //         trigger: '#myimage',
-        //         scroller: 'body',
-        //         start: 'top 80%',
-        //         end: 'top 30%',
-        //         scrub: 2,
-        //     }
-        // })
-
         gsap.to('#myimage', {
             y: 50,
             duration: 3,
@@ -46,56 +32,219 @@ export default function About() {
         })
     })
     return (
-        <div className='w-[90%] md:w-[85%]  m-auto md:mt- md:h-screen overflow-hidden' id='about' >
-            <p className='md:text-3xl text-center bg-gradient-to-r from-white to-gray-500 bg-clip-text text-transparent font-bold italic  border-b-2 border-gray-200 rounded-2xl p-3 md:inline-block' >About Me</p>
-            <div className='flex md:flex-row flex-col-reverse  justify-between items-center md:mt-20 mt-10 gap-10 '>
-                <div className='md:w-[70%]'>
-                    <p className='md:w-[90%] 0 text-gray-400  border-t-0 md:mt-12 md:ps-28 text-start  font-serif overflow-hidden
-                      shadow-lg shadow-violet-600 backdrop-blur-3xl  rounded-ful py-20 px-16
-                    ' id='description' >
-                        <ShinyText
-                            text="Hi, I’m Surajit Dolai — a passionate MERN Stack Developer who loves bringing ideas to life through clean, creative, and user-friendly web applications."
-                            disabled={false}
-                            speed={3}
-                            className='custom-class'
-                        /><br /> <br />
-                        <ShinyText
-                            text=" I enjoy solving real-world problems with code and continuously exploring new technologies to improve my skills."
-                            disabled={false}
-                            speed={3}
-                            className='custom-class'
-                        />  <br /> <br />
+        <div
+    className="
+    w-[92%]
+    md:w-[85%]
+    mx-auto
+    min-h-screen
+    py-20
+    overflow-hidden
+    relative
+"
+    id="about"
+>
 
-                        <ShinyText
-                            text="  I’ve completed internships in MERN Stack and PHP, where I gained practical experience in both frontend and backend development.
-                        I love working on projects that challenge me to think differently and help me grow as a developer."
-                            disabled={false}
-                            speed={3}
-                            className='custom-class'
-                        />    <br /> <br />
+    {/* Background Glow */}
+    <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-cyan-500/10 blur-3xl rounded-full"></div>
+    <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-violet-500/10 blur-3xl rounded-full"></div>
 
-                        <ShinyText
-                            text="  When I’m not coding, I enjoy learning new tools, improving my design sense, and experimenting with innovative ideas.
-                        My goal is to build impactful digital solutions that make people’s lives easier and inspire creativity."
-                            disabled={false}
-                            speed={3}
-                            className='custom-class'
-                        />
-                    </p>
-                </div>
-                <div className='md:w-[30%]  flex justify-center items-center px-5 pt-6 pb-25'>
-                    <motion.div
-                        initial={{ opacity: 0, }}
-                        whileInView={{ opacity: 1, }}
-                        transition={{ duration: 0.8, ease: "easeInOut", type: "tween" }}
-                        viewport={{ once: false }}
+    {/* Heading */}
+    <div className="relative z-10">
 
-                        className='h-50 w-50 md:h-67 md:w-67 rotate-45  flex justify-center items-center  overflow-hidden pt-10 ps-8 border-s-8 border-t-8   drop-shadow-md drop-shadow-cyan-600 shadow-lg shadow-cyan-600/50 z-50 backdrop-blur-lg ' id='myimage'>
-                        <img src={myimage} alt={myimage} className='rotate-[-45deg] w-[200px] md:w-[400px] bg-cover bg-center drop-shadow-2xl drop-shadow-cyan-600' />
-                    </motion.div>
-                </div>
+        <div className="flex items-center gap-4 mb-5">
+            <div className="h-[2px] w-20 bg-cyan-400"></div>
 
-            </div>
+            <p
+                className="
+                text-4xl
+                md:text-7xl
+                font-bold
+                italic
+                bg-gradient-to-r
+                from-white
+                to-gray-500
+                bg-clip-text
+                text-transparent
+            "
+            >
+                About
+            </p>
         </div>
+
+        {/* Main Section */}
+        <section
+            className="
+            grid
+            md:grid-cols-2
+            gap-16
+            items-center
+            mt-16
+        "
+        >
+
+            {/* IMAGE SIDE */}
+            <motion.div
+                initial={{ opacity: 0, x: -80 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                viewport={{ once: false }}
+                className="flex justify-center"
+            >
+
+                <div className="relative group">
+
+                    {/* Animated Glow */}
+                    <div
+                        className="
+                        absolute
+                        inset-0
+                        bg-cyan-500/20
+                        blur-3xl
+                        rounded-full
+                        scale-110
+                        group-hover:scale-125
+                        transition-all
+                        duration-700
+                    "
+                    ></div>
+
+                    {/* Image Card */}
+                    <div
+                        className="
+                        relative
+                        w-[300px]
+                        h-[360px]
+                        md:w-[520px]
+                        md:h-[600px]
+                        rounded-[40px]
+                        overflow-hidden
+                        bg-white/5
+                        border
+                        border-white/10
+                        backdrop-blur-2xl
+                        shadow-[0_8px_32px_rgba(0,255,255,0.15)]
+                        p-3
+                    "
+                    >
+
+                        <div
+                            className="
+                            w-full
+                            h-full
+                            overflow-hidden
+                            rounded-[30px]
+                            bg-gradient-to-br
+                            from-cyan-500/10
+                            to-violet-500/10
+                        "
+                        >
+                            <img
+                                src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif"
+                                alt="animated coding"
+                                className="
+                                w-full
+                                h-full
+                                object-cover
+                                hover:scale-105
+                                transition-all
+                                duration-700
+                            "
+                            />
+                        </div>
+                    </div>
+                </div>
+            </motion.div>
+
+            {/* CONTENT SIDE */}
+            <motion.div
+                initial={{ opacity: 0, x: 80 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                viewport={{ once: false }}
+                className="
+                relative
+                bg-white/5
+                border
+                border-white/10
+                backdrop-blur-2xl
+                rounded-[40px]
+                p-8
+                md:p-12
+                overflow-hidden
+                shadow-2xl
+            "
+            >
+
+                {/* Card Glow */}
+                <div className="absolute top-0 right-0 w-72 h-72 bg-violet-500/10 blur-3xl rounded-full"></div>
+
+               <h1
+    className="
+    text-4xl
+    md:text-6xl
+    font-bold
+    text-white
+    leading-tight
+    mt-5
+"
+>
+    Passionate
+    <span className="bg-gradient-to-r from-cyan-400 to-violet-500 bg-clip-text text-transparent">
+        {" "}MERN Stack & Laravel
+    </span>
+    <br />
+    Developer
+</h1>
+
+<div
+    className="
+    mt-8
+    space-y-6
+    text-gray-300
+    leading-8
+    text-[16px]
+    md:text-lg
+"
+>
+    <p>
+        Hi, I’m
+        <span className="text-white font-semibold">
+            {" "}Surajit Dolai
+        </span>
+        {" "}— a passionate Full Stack Developer specializing in
+        MERN Stack and Laravel development.
+    </p>
+
+    <p>
+        I build modern, responsive, and scalable web applications
+        using React.js, Node.js, Express.js, MongoDB, Laravel, PHP,
+        MySQL, and Tailwind CSS.
+    </p>
+
+    <p>
+        Through internships and personal projects, I have gained
+        hands-on experience in frontend development, backend
+        architecture, RESTful APIs, authentication systems,
+        and database management.
+    </p>
+
+    <p>
+        My goal is to create high-quality digital products that
+        solve real-world problems while delivering exceptional
+        user experiences and performance.
+    </p>
+</div>
+            </motion.div>
+        </section>
+    </div>
+</div>
     )
 }
+
+
+
+
+
+
+
