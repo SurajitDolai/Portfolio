@@ -8,28 +8,28 @@ import { motion } from "motion/react";
 
 
 export default function Project() {
-const container = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
+    const container = {
+        hidden: {},
+        visible: {
+            transition: {
+                staggerChildren: 0.2,
+            },
+        },
+    };
 
-const item = {
-  hidden: {
-    opacity: 0,
-    y: 80,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-    },
-  },
-};
+    const item = {
+        hidden: {
+            opacity: 0,
+            y: 80,
+        },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 0.6,
+            },
+        },
+    };
     const items = [
         {
             name: "Blood Bank Management Project",
@@ -67,7 +67,7 @@ const item = {
                 "Showcase of various restaurants and food items."
             ],
             techstack: ["React", "Bootstrap", "Node.js",],
-            demo: "https://restaurant-management-phi.vercel.app/",
+            demo: "https://swiggy-clone-six-steel.vercel.app/",
             github: ""
         },
         {
@@ -99,8 +99,8 @@ const item = {
 
     ]
     return (
-       <section
-    className="
+        <section
+            className="
     w-[92%]
     md:w-[85%]
     mx-auto
@@ -108,23 +108,23 @@ const item = {
     relative
     overflow-visible
 "
-    id="project"
->
+            id="project"
+        >
 
-    {/* BACKGROUND GLOW */}
-    <div className="absolute top-0 left-0 w-[300px] h-[300px] bg-cyan-500/10 blur-3xl rounded-full"></div>
+            {/* BACKGROUND GLOW */}
+            <div className="absolute top-0 left-0 w-[300px] h-[300px] bg-cyan-500/10 blur-3xl rounded-full"></div>
 
-    <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-violet-500/10 blur-3xl rounded-full"></div>
+            <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-violet-500/10 blur-3xl rounded-full"></div>
 
-    {/* HEADING */}
-    <div className="relative z-20 mb-20">
+            {/* HEADING */}
+            <div className="relative z-20 mb-20">
 
-        <div className="flex items-center gap-5">
+                <div className="flex items-center gap-5">
 
-            <div className="w-16 h-[2px] bg-cyan-400"></div>
+                    <div className="w-16 h-[2px] bg-cyan-400"></div>
 
-            <h1
-                className="
+                    <h1
+                        className="
                 text-5xl
                 md:text-8xl
                 font-black
@@ -137,50 +137,50 @@ const item = {
                 bg-clip-text
                 text-transparent
             "
-            >
-                Projects
-            </h1>
-        </div>
+                    >
+                        Projects
+                    </h1>
+                </div>
 
-        <p
-            className="
+                <p
+                    className="
             text-gray-400
             mt-6
             md:w-[650px]
             leading-8
             text-lg
         "
-        >
-            A collection of modern web applications built using
-            MERN Stack and Laravel with responsive design,
-            scalable backend architecture, and smooth user experience.
-        </p>
-    </div>
+                >
+                    A collection of modern web applications built using
+                    MERN Stack and Laravel with responsive design,
+                    scalable backend architecture, and smooth user experience.
+                </p>
+            </div>
 
-    {/* PROJECT LIST */}
-    <motion.div
-        variants={container}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
-        className="
+            {/* PROJECT LIST */}
+            <motion.div
+                variants={container}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.1 }}
+                className="
         flex
         flex-col
         gap-16
         relative
         z-10
     "
-    >
+            >
 
-        {items.map((e, i) => {
+                {items.map((e, i) => {
 
-            return (
+                    return (
 
-                <motion.div
-                    key={i}
-                    variants={item}
-                    viewport={{ once: true, amount: 0.2 }}
-                    className="
+                        <motion.div
+                            key={i}
+                            variants={item}
+                            viewport={{ once: true, amount: 0.2 }}
+                            className="
                     group
                     relative
 
@@ -208,11 +208,11 @@ const item = {
                     transition-all
                     duration-500
                 "
-                >
+                        >
 
-                    {/* CARD GLOW */}
-                    <div
-                        className="
+                            {/* CARD GLOW */}
+                            <div
+                                className="
                         absolute
                         top-0
                         right-0
@@ -222,25 +222,25 @@ const item = {
                         blur-3xl
                         rounded-full
                     "
-                    ></div>
+                            ></div>
 
-                    {/* IMAGE SECTION */}
-                    <div className="relative z-10">
+                            {/* IMAGE SECTION */}
+                            <div className="relative z-10">
 
-                        {/* IMAGE */}
-                        <div
-                            className="
+                                {/* IMAGE */}
+                                <div
+                                    className="
                             overflow-hidden
                             rounded-[30px]
                             border
                             border-white/10
                         "
-                        >
+                                >
 
-                            <img
-                                src={e.img}
-                                alt={e.name}
-                                className="
+                                    <img
+                                        src={e.img}
+                                        alt={e.name}
+                                        className="
                                 w-full
                                 h-[260px]
                                 md:h-[350px]
@@ -254,17 +254,17 @@ const item = {
                                 transition-all
                                 duration-700
                             "
-                            />
-                        </div>
+                                    />
+                                </div>
 
-                        {/* BUTTONS */}
-                        <div className="flex gap-4 mt-6">
+                                {/* BUTTONS */}
+                                <div className="flex gap-4 mt-6">
 
-                            {/* LIVE DEMO */}
-                            <a
-                                href={e.live}
-                                target="_blank"
-                                className="
+                                    {/* LIVE DEMO */}
+                                    <a
+                                        href={e.demo}
+                                        target="_blank"
+                                        className="
                                 flex-1
                                 text-center
 
@@ -286,15 +286,15 @@ const item = {
                                 transition-all
                                 duration-300
                             "
-                            >
-                                Live Demo
-                            </a>
+                                    >
+                                        Live Demo
+                                    </a>
 
-                            {/* GITHUB */}
-                            <a
-                                href={e.github}
-                                target="_blank"
-                                className="
+                                    {/* GITHUB */}
+                                    <a
+                                        href={e.github}
+                                        target="_blank"
+                                        className="
                                 flex-1
                                 text-center
 
@@ -316,16 +316,16 @@ const item = {
                                 transition-all
                                 duration-300
                             "
-                            >
-                                GitHub
-                            </a>
+                                    >
+                                        GitHub
+                                    </a>
 
-                        </div>
-                    </div>
+                                </div>
+                            </div>
 
-                    {/* CONTENT */}
-                    <div
-                        className="
+                            {/* CONTENT */}
+                            <div
+                                className="
                         relative
                         z-10
 
@@ -333,24 +333,24 @@ const item = {
                         flex-col
                         justify-center
                     "
-                    >
+                            >
 
-                        {/* PROJECT NUMBER */}
-                        <p
-                            className="
+                                {/* PROJECT NUMBER */}
+                                <p
+                                    className="
                             text-cyan-400
                             text-sm
                             tracking-[4px]
                             uppercase
                             mb-4
                         "
-                        >
-                            Project {i + 1}
-                        </p>
+                                >
+                                    Project {i + 1}
+                                </p>
 
-                        {/* TITLE */}
-                        <h2
-                            className="
+                                {/* TITLE */}
+                                <h2
+                                    className="
                             text-3xl
                             md:text-5xl
                             font-black
@@ -363,43 +363,43 @@ const item = {
                             bg-clip-text
                             text-transparent
                         "
-                        >
-                            {e.name}
-                        </h2>
+                                >
+                                    {e.name}
+                                </h2>
 
-                        {/* DESCRIPTION */}
-                        <ul className="mt-8 space-y-4">
+                                {/* DESCRIPTION */}
+                                <ul className="mt-8 space-y-4">
 
-                            {e.desc?.map((el, ind) => (
+                                    {e.desc?.map((el, ind) => (
 
-                                <li
-                                    key={ind}
-                                    className="
+                                        <li
+                                            key={ind}
+                                            className="
                                     text-gray-300
                                     leading-8
 
                                     flex
                                     gap-3
                                 "
-                                >
+                                        >
 
-                                    <span className="text-cyan-400 mt-1">
-                                        ▹
-                                    </span>
+                                            <span className="text-cyan-400 mt-1">
+                                                ▹
+                                            </span>
 
-                                    {el}
-                                </li>
-                            ))}
-                        </ul>
+                                            {el}
+                                        </li>
+                                    ))}
+                                </ul>
 
-                        {/* TECH STACK */}
-                        <div className="flex flex-wrap gap-3 mt-10">
+                                {/* TECH STACK */}
+                                <div className="flex flex-wrap gap-3 mt-10">
 
-                            {e.techstack?.map((el, ind) => (
+                                    {e.techstack?.map((el, ind) => (
 
-                                <span
-                                    key={ind}
-                                    className="
+                                        <span
+                                            key={ind}
+                                            className="
                                     px-5
                                     py-2
 
@@ -420,16 +420,16 @@ const item = {
                                     transition-all
                                     duration-300
                                 "
-                                >
-                                    {el}
-                                </span>
-                            ))}
-                        </div>
-                    </div>
-                </motion.div>
-            )
-        })}
-    </motion.div>
-</section>
+                                        >
+                                            {el}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </motion.div>
+                    )
+                })}
+            </motion.div>
+        </section>
     )
 }
